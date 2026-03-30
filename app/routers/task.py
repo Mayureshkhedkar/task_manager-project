@@ -30,6 +30,7 @@ def get_task_by_id(task_id:int, db:Session=Depends(get_db)):
         raise HTTPException(status_code=404, detail="Task not found")
     return task
 
+
 @router.put("/{task_id}", response_model=TaskResponse)
 def update_task(task_id: int, task: TaskCreate, db: Session = Depends(get_db)):
     updated = crud_task.update_task(db, task_id, task)
